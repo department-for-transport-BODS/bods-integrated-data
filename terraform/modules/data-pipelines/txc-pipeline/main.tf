@@ -180,7 +180,7 @@ module "integrated_data_unzipper_function" {
   zip_path      = "${path.module}/../../../../src/functions/dist/unzipper.zip"
   handler       = "index.handler"
   runtime       = "nodejs24.x"
-  timeout       = 120
+  timeout       = 180
   memory        = 3072
 
   permissions = [
