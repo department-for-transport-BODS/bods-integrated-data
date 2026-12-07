@@ -23,6 +23,10 @@ describe("gtfs-timetables-generator", () => {
         };
     });
 
+    vi.mock("@bods-integrated-data/shared/database", () => ({
+        getDatabaseClient: vi.fn(),
+    }));
+
     vi.mock("@bods-integrated-data/shared/s3", () => ({
         listS3Objects: mocks.listS3Objects.mockResolvedValue({
             Contents: [
