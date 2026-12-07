@@ -189,6 +189,7 @@ module "integrated_data_txc_pipeline" {
   rds_output_bucket_name    = module.integrated_data_aurora_db.s3_output_bucket_name
   bank_holidays_bucket_name = module.integrated_data_bank_holidays_pipeline.bank_holidays_bucket_name
   tfl_txc_bucket_name       = module.integrated_data_tfl_pipeline.tfl_txc_bucket_name
+  gtfs_timeout              = 1200
 }
 
 module "integrated_data_gtfs_downloader" {

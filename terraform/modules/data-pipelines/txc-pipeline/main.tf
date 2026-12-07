@@ -305,7 +305,7 @@ module "integrated_data_gtfs_trip_table_creator_function" {
   zip_path        = "${path.module}/../../../../src/functions/dist/gtfs-timetables-generator.zip"
   handler         = "index.tripTableHandler"
   runtime         = "nodejs24.x"
-  timeout         = 1200
+  timeout         = var.gtfs_timeout
   memory          = 2048
   needs_db_access = var.environment != "local"
   vpc_id          = var.vpc_id
@@ -341,7 +341,7 @@ module "integrated_data_gtfs_timetables_generator_function" {
   zip_path        = "${path.module}/../../../../src/functions/dist/gtfs-timetables-generator.zip"
   handler         = "index.exportHandler"
   runtime         = "nodejs24.x"
-  timeout         = 1200
+  timeout         = var.gtfs_timeout
   memory          = 10240
   needs_db_access = var.environment != "local"
   vpc_id          = var.vpc_id

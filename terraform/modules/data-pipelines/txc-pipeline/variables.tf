@@ -65,3 +65,8 @@ variable "bank_holidays_bucket_name" {
 variable "tfl_txc_bucket_name" {
   type = string
 }
+
+variable "gtfs_timeout" {
+  type    = number
+  default = 900
+}
