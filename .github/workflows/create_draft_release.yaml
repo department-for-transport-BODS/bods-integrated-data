@@ -64,7 +64,7 @@ jobs:
           role-session-name: GitHub-OIDC-TERRAFORM
 
       - name: Terraform init
-        run: terraform -chdir=terraform/prod init
+        run: terraform -chdir=terraform/prod init -lockfile=readonly
 
       - name: Terraform plan
         run: terraform -chdir=terraform/prod plan -lock-timeout=5m -input=false -no-color -out .planfile

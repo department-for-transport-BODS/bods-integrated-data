@@ -139,7 +139,7 @@ jobs:
         run: tflint --recursive --config "$(pwd)/.tflint.hcl" -f compact --minimum-failure-severity=warning
 
       - name: Terraform init
-        run: terraform -chdir=dev init
+        run: terraform -chdir=dev init -lockfile=readonly
 
       - name: Terraform validate
         run: terraform -chdir=dev validate -no-color

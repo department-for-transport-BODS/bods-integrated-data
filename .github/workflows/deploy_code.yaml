@@ -93,7 +93,7 @@ jobs:
           terraform_version: ${{ env.TERRAFORM_VERSION }}
 
       - name: Terraform init
-        run: terraform -chdir=terraform/${{ inputs.stage }} init
+        run: terraform -chdir=terraform/${{ inputs.stage }} init -lockfile=readonly
 
       - name: Terraform plan
         run: terraform -chdir=terraform/${{ inputs.stage }} plan -lock-timeout=5m -input=false -no-color -out .planfile
